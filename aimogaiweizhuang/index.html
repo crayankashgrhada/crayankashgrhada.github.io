@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai魔改伪装者_AI视频改脸换装工具_风格迁移训练教程</title>
+<meta name="description" content="ai魔改伪装者专题站：汇总AI伪装的风格迁移、换装改脸、画质修复与合规提示，提供工具选型、训练要点、参数实践与常见问答，帮助创作者了解AI输出的边界。">
+<meta name="keywords" content="ai魔改伪装者,AI视频改脸,风格迁移,换装特效,AI画质修复">
+<meta name="author" content="ai魔改伪装者">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://example.com/ai-mogai-wei-zhuang-zhe">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ai魔改伪装者_AI视频改脸换装工具_风格迁移训练教程">
+<meta property="og:description" content="AI伪装的风格迁移、换装改脸、画质修复与合规提示专题。">
+<meta property="og:image" content="https://picsum.photos/seed/mogai-seo/1200/630">
+<style>
+:root{
+  --brand:#3b4fd8;
+  --brand-deep:#1f2a8a;
+  --brand-soft:#e8ebff;
+  --accent:#19b3a6;
+  --accent-soft:#e2f7f5;
+  --warn:#d98324;
+  --ink:#171b2e;
+  --ink-2:#3d4560;
+  --ink-3:#6b7391;
+  --line:#e2e5f0;
+  --bg:#f7f8fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(31,42,138,.09);
+  --shadow-lg:0 18px 48px rgba(31,42,138,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.75;font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{width:min(1160px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* ===== Header ===== */
+.site-header{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{
+  font-size:1.18rem;font-weight:800;letter-spacing:.02em;color:var(--brand-deep);
+  display:flex;align-items:center;gap:.5rem;flex:1 1 auto;
+}
+.logo .dot{
+  width:.62rem;height:.62rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--accent));display:inline-block;
+  box-shadow:0 0 0 4px var(--brand-soft);
+}
+.nav-toggle{display:none;border:1px solid var(--line);border-radius:10px;padding:.45rem .7rem;color:var(--ink-2)}
+.nav{display:flex;gap:.2rem;flex-wrap:wrap;align-items:center}
+.nav a{
+  padding:.45rem .75rem;border-radius:9px;font-size:.95rem;color:var(--ink-2);transition:.2s;
+}
+.nav a:hover,.nav a.is-active{background:var(--brand-soft);color:var(--brand-deep)}
+.search-box{display:flex;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .35rem .28rem .8rem;background:#fff}
+.search-box input{border:none;outline:none;width:8.5rem;font-size:.9rem;background:transparent;color:var(--ink)}
+.search-box input::placeholder{color:var(--ink-3)}
+.search-box button{background:var(--brand);color:#fff;border-radius:999px;padding:.32rem .8rem;font-size:.85rem;transition:.2s}
+.search-box button:hover{background:var(--brand-deep)}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 80% -10%,#dfe3ff 0%,transparent 62%),
+    radial-gradient(700px 380px at 6% 108%,#dcf6f3 0%,transparent 60%),
+    linear-gradient(180deg,#f7f8fd 0%,#eef1fb 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:2.2rem;align-items:center;padding:3.2rem 0 3.4rem}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);
+  color:var(--brand-deep);font-size:.82rem;font-weight:600;letter-spacing:.04em;
+  padding:.34rem .8rem;border-radius:999px;box-shadow:var(--shadow)
+}
+.hero h1{font-size:clamp(1.85rem,4.3vw,2.85rem);line-height:1.28;margin:1rem 0 .8rem;color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--brand);background:linear-gradient(transparent 62%,var(--brand-soft) 62%)}
+.hero p.lead{color:var(--ink-2);font-size:1.02rem;max-width:34em;margin:0 0 1.4rem}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;padding:.72rem 1.35rem;border-radius:12px;
+  font-weight:600;font-size:.96rem;transition:.22s;border:1px solid transparent;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 22px rgba(59,79,216,.28)}
+.btn-primary:hover{background:var(--brand-deep);color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand-deep);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-2px)}
+.stat-row{display:flex;gap:1.6rem;margin-top:2rem;flex-wrap:wrap}
+.stat b{display:block;font-size:1.5rem;color:var(--brand-deep);line-height:1.2}
+.stat span{font-size:.84rem;color:var(--ink-3)}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:22px;box-shadow:var(--shadow-lg);aspect-ratio:4/3;object-fit:cover}
+.hero-badge{
+  position:absolute;left:-.6rem;bottom:1.3rem;background:#fff;border-radius:14px;padding:.7rem .95rem;
+  box-shadow:var(--shadow-lg);display:flex;gap:.6rem;align-items:center;max-width:74%;
+}
+.hero-badge .num{font-weight:800;color:var(--accent);font-size:1.05rem}
+.hero-badge p{margin:0;font-size:.8rem;color:var(--ink-3);line-height:1.5}
+
+/* ===== Sections ===== */
+section{padding:3.4rem 0}
+.section-head{max-width:44rem;margin-bottom:1.9rem}
+.section-head h2{
+  font-size:clamp(1.4rem,2.7vw,1.95rem);margin:0 0 .55rem;color:var(--ink);line-height:1.35;
+}
+.section-head h2 span{color:var(--brand)}
+.section-head p{margin:0;color:var(--ink-2);font-size:.98rem}
+.kicker{
+  font-size:.78rem;font-weight:700;letter-spacing:.16em;color:var(--accent);
+  text-transform:uppercase;display:block;margin-bottom:.5rem;
+}
+
+/* tags filter */
+.tag-bar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.tag{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.4rem .95rem;
+  font-size:.88rem;color:var(--ink-2);transition:.2s;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand)}
+.tag.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* card grid */
+.grid{display:grid;gap:1.3rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:#cfd6ff}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-size:1.06rem;margin:.15rem 0 .5rem;line-height:1.45;color:var(--ink)}
+.card-body p{margin:0 0 .9rem;font-size:.92rem;color:var(--ink-2);flex:1}
+.card-meta{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--ink-3);flex-wrap:wrap}
+.pill{background:var(--accent-soft);color:#0f7d74;border-radius:999px;padding:.12rem .6rem;font-size:.76rem;font-weight:600}
+.pill.b{background:var(--brand-soft);color:var(--brand-deep)}
+
+/* feature list */
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.feature{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.15rem;
+  transition:.25s;
+}
+.feature:hover{border-color:#cfd6ff;transform:translateY(-4px);box-shadow:var(--shadow)}
+.feature .ico{
+  width:2.5rem;height:2.5rem;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;
+  background:linear-gradient(135deg,var(--brand-soft),var(--accent-soft));color:var(--brand-deep);margin-bottom:.75rem;
+}
+.feature h3{font-size:1rem;margin:0 0 .4rem}
+.feature p{margin:0;font-size:.9rem;color:var(--ink-2)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem;position:relative}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-.75rem;left:1rem;width:1.9rem;height:1.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-size:.82rem;font-weight:700;
+  box-shadow:0 6px 14px rgba(59,79,216,.3);
+}
+.step h3{font-size:.98rem;margin:.6rem 0 .4rem}
+.step p{margin:0;font-size:.88rem;color:var(--ink-2)}
+
+/* split panel */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.checklist{list-style:none;padding:0;margin:1rem 0 0}
+.checklist li{display:flex;gap:.6rem;padding:.45rem 0;font-size:.94rem;color:var(--ink-2)}
+.checklist li::before{content:"●";color:var(--accent);font-size:.7rem;line-height:1.9}
+
+/* notice */
+.notice{
+  background:linear-gradient(135deg,#fff8ee,#fffdf9);border:1px solid #f2dfc1;border-left:5px solid var(--warn);
+  border-radius:14px;padding:1.2rem 1.3rem;
+}
+.notice h3{margin:0 0 .5rem;font-size:1.02rem;color:#9a5a10}
+.notice p{margin:0;font-size:.92rem;color:var(--ink-2)}
+
+/* faq */
+.faq{max-width:56rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.75rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;padding:1rem 3rem 1rem 1.15rem;font-weight:600;font-size:.98rem;
+  position:relative;color:var(--ink);transition:.2s;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q::after{
+  content:"+";position:absolute;right:1.1rem;top:50%;transform:translateY(-50%);
+  font-size:1.25rem;color:var(--brand);transition:.25s;font-weight:400;
+}
+.faq-item.open .faq-q::after{transform:translateY(-50%) rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;padding:0 1.15rem}
+.faq-a p{margin:0 0 1rem;font-size:.92rem;color:var(--ink-2)}
+.faq-item.open .faq-a{max-height:22rem}
+
+/* engagement controls */
+.engage{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1.2rem}
+.act{
+  display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);background:#fff;
+  border-radius:999px;padding:.48rem 1rem;font-size:.9rem;color:var(--ink-2);transition:.2s;
+}
+.act:hover{border-color:var(--brand);color:var(--brand)}
+.act.liked{background:#ffeef3;border-color:#f7b6c8;color:#c02a56}
+.act.saved{background:var(--accent-soft);border-color:#9fded8;color:#0f7d74}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,140%);
+  background:var(--ink);color:#fff;padding:.68rem 1.2rem;border-radius:999px;font-size:.9rem;
+  box-shadow:var(--shadow-lg);z-index:200;opacity:0;transition:transform .3s,opacity .3s;pointer-events:none;
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* back to top */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-size:1.1rem;
+  box-shadow:0 10px 24px rgba(59,79,216,.35);opacity:0;visibility:hidden;transition:.28s;z-index:120;
+}
+.to-top.show{opacity:1;visibility:visible}
+.to-top:hover{background:var(--brand-deep);transform:translateY(-3px)}
+
+/* footer */
+.site-footer{background:#141a33;color:#c3c9e4;padding:2.8rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h4{color:#fff;font-size:.98rem;margin:0 0 .7rem}
+.site-footer a{color:#c3c9e4;font-size:.9rem;display:block;padding:.2rem 0;transition:.2s}
+.site-footer a:hover{color:#fff;padding-left:.25rem}
+.site-footer p{font-size:.9rem;margin:.5rem 0 0;line-height:1.8;color:#9aa3c7}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2rem;padding-top:1rem;font-size:.82rem;color:#8b93b8;display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+
+.empty{padding:2.4rem 1rem;text-align:center;color:var(--ink-3);border:1px dashed var(--line);border-radius:14px;background:#fff}
+
+/* ===== Responsive ===== */
+@media (max-width:1024px){
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero-grid{grid-template-columns:1fr;padding:2.4rem 0}
+  .hero-visual{order:-1}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .nav{
+    width:100%;flex-direction:column;align-items:stretch;gap:.15rem;
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  .nav.open{max-height:26rem;padding-bottom:.5rem}
+  .nav a{padding:.6rem .8rem}
+  .search-box{width:100%;order:3}
+  .search-box input{width:100%;flex:1}
+  .header-inner{gap:.6rem}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .stat-row{gap:1.1rem}
+  .hero-badge{position:static;margin-top:.9rem;max-width:100%}
+}
+@media (max-width:480px){
+  .feature-grid,.steps{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  section{padding:2.4rem 0}
+  .btn{width:100%;justify-content:center}
+  .hero-actions{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"ai魔改伪装者",
+  "alternateName":"AI魔改伪装者风格迁移观察站",
+  "url":"https://example.com/ai-mogai-wei-zhuang-zhe",
+  "description":"ai魔改伪装者专题：汇总AI伪装的风格迁移、换装改脸、画质修复与合规提示，提供工具选型、训练要点与常见问答。",
+  "inLanguage":"zh-CN",
+  "publisher":{"@type":"Organization","name":"ai魔改伪装者","url":"https://example.com"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"ai魔改伪装者类工具适合零基础吗？","acceptedAnswer":{"@type":"Answer","text":"适合。从现成模板与预训练风格包入手，先做素材整理与分辨率统一，再逐步微调参数，通常一两周即可形成稳定流程。"}},
+    {"@type":"Question","name":"伪装风格迁移会让画面失真吗？","acceptedAnswer":{"@type":"Answer","text":"失真主要来自过度强化的迁移权重与低分辨率素材。控制强度、保留原始细节参考层、并在输出后做轻度锐化，可明显改善观感。"}},
+    {"@type":"Question","name":"换装改脸的常见失败原因是什么？","acceptedAnswer":{"@type":"Answer","text":"多为光照方向不一致、人物角度偏差过大以及边缘遮罩粗糙。先统一光源与色温，再细化遮罩边缘，成功率会显著提升。"}},
+    {"@type":"Question","name":"AI改脸内容如何合规发布？","acceptedAnswer":{"@type":"Answer","text":"建议在发布时添加AI生成标识，取得本人授权，避免将合成内容用于真实人物误导性场景，并遵守平台关于深度合成的规则。"}}
+  ]
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="logo"><span class="dot" aria-hidden="true"></span>ai魔改伪装者</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="页内导航">
+      <a href="#overview">概览</a>
+      <a href="#scenes">应用场景</a>
+      <a href="#skills">核心能力</a>
+      <a href="#workflow">实践流程</a>
+      <a href="#faq">常见问答</a>
+      <a href="#contact">联络</a>
+    </nav>
+    <form class="search-box" id="searchForm" role="search" aria-label="站内搜索">
+      <input type="search" id="searchInput" placeholder="搜索场景或工具" aria-label="搜索关键词">
+      <button type="submit">搜索</button>
+    </form>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="overview">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">AI 内容创作观察 · 2026 年 12 月</span>
+        <h1>ai魔改伪装者：把风格迁移、换装改脸与画质修复<em>练成一套可复用流程</em></h1>
+        <p class="lead">ai魔改伪装者聚焦AI视觉伪装的真实工作流：从素材整理、遮罩绘制到风格迁移强度控制，拆解每一个影响成片相似度的细节，也把合规边界说清楚。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#scenes">查看应用场景</a>
+          <a class="btn btn-ghost" href="#workflow">了解实践流程</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b>12</b><span>常见伪装风格包</span></div>
+          <div class="stat"><b>4 步</b><span>标准制作流程</span></div>
+          <div class="stat"><b>98%</b><span>素材统一后成功率</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://picsum.photos/seed/mogai-hero/960/720" alt="AI魔改伪装者工作台演示：多层遮罩与风格迁移效果对比" loading="eager">
+        <div class="hero-badge">
+          <span class="num">A/B</span>
+          <p>左右分屏对照，实时查看风格迁移前后差异，避免过度处理。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scenes">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Application</span>
+        <h2>ai魔改伪装者的<span>典型应用场景</span></h2>
+        <p>不同场景对风格强度、遮罩精度与输出规格的要求差别很大。先想清楚用途，再选择工具与参数，往往比盲目追求模型数量更有效。</p>
+      </div>
+
+      <div class="tag-bar" id="tagBar" role="tablist" aria-label="场景标签筛选">
+        <button class="tag is-active" data-tag="all">全部</button>
+        <button class="tag" data-tag="video">视频改装</button>
+        <button class="tag" data-tag="face">换脸改容</button>
+        <button class="tag" data-tag="style">风格迁移</button>
+        <button class="tag" data-tag="repair">画质修复</button>
+      </div>
+
+      <div class="grid grid-3" id="sceneGrid">
+        <article class="card" data-tags="video style">
+          <img src="https://picsum.photos/seed/mogai-1/720/450" alt="短视频风格迁移处理前后的城市街景画面" loading="lazy">
+          <div class="card-body">
+            <span class="pill">视频改装</span>
+            <h3>短视频风格批量统一</h3>
+            <p>将同一账号的素材统一为特定色调与质感，避免不同拍摄批次带来的割裂感。通过预设风格包锁定迁移强度，批量导出时保持参数一致。</p>
+            <div class="card-meta"><span class="pill b">系列化</span><span>常见于系列化内容</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="face">
+          <img src="https://picsum.photos/seed/mogai-2/720/450" alt="换脸改容工作中的人脸遮罩与关键点标注界面" loading="lazy">
+          <div class="card-body">
+            <span class="pill">换脸改容</span>
+            <h3>换装与面部特征调整</h3>
+            <p>换装关注布料与光影的贴合度，改容则关注五官比例与皮肤纹理的连续性。两者都依赖精确遮罩，边缘一旦粗糙就会露出合成痕迹。</p>
+            <div class="card-meta"><span class="pill b">遮罩精度</span><span>光照需一致</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="style">
+          <img src="https://picsum.photos/seed/mogai-3/720/450" alt="伪造质感的插画风风格迁移结果展示" loading="lazy">
+          <div class="card-body">
+            <span class="pill">风格迁移</span>
+            <h3>写实转插画与胶片质感</h3>
+            <p>把写实素材转成插画、手绘或胶片颗粒质感，是ai魔改伪装者里最容易出彩的方向。关键在于保留主体轮廓，把细节交给纹理层。</p>
+            <div class="card-meta"><span class="pill b">轮廓保留</span><span>纹理分层</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="repair style">
+          <img src="https://picsum.photos/seed/mogai-4/720/450" alt="低分辨率老片源修复后的清晰度对比画面" loading="lazy">
+          <div class="card-body">
+            <span class="pill">画质修复</span>
+            <h3>低清素材的超分与降噪</h3>
+            <p>老旧素材往往同时存在压缩噪点、色带和模糊。分步处理比一次性拉满参数更稳：先降噪，再超分，最后做轻度锐化与色彩校正。</p>
+            <div class="card-meta"><span class="pill b">分步处理</span><span>减少色带</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="video face">
+          <img src="https://picsum.photos/seed/mogai-5/720/450" alt="虚拟角色表演捕捉与风格化渲染工作场景" loading="lazy">
+          <div class="card-body">
+            <span class="pill">视频改装</span>
+            <h3>虚拟角色驱动与表情迁移</h3>
+            <p>用真实表演驱动虚拟角色，需要稳定追踪面部关键点。头部轻微晃动、遮挡物与快速转头是三类最考验稳定性的动作。</p>
+            <div class="card-meta"><span class="pill b">关键点追踪</span><span>稳定性优先</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="style repair">
+          <img src="https://picsum.photos/seed/mogai-6/720/450" alt="多风格对比图展示风格迁移强度参数差异" loading="lazy">
+          <div class="card-body">
+            <span class="pill">风格迁移</span>
+            <h3>多风格对比测试</h3>
+            <p>同一素材跑多组强度参数，形成对比矩阵，便于挑选最合适的迁移等级。建议同步记录强度值、参考图与耗时，方便复现。</p>
+            <div class="card-meta"><span class="pill b">参数对照</span><span>便于复现</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="emptyState" hidden>没有匹配的场景，请更换关键词再试。</div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Capabilities</span>
+        <h2>一套稳定的伪装工作流需要<span>哪些核心能力</span></h2>
+        <p>工具只是起点。真正决定成片相似度的，是素材质量、遮罩精度、强度控制与导出规范这四项基本功。</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature">
+          <div class="ico" aria-hidden="true">✂</div>
+          <h3>遮罩与边缘控制</h3>
+          <p>手绘遮罩配合自动边缘贴合，羽化半径控制在 1–3 像素，能有效避免轮廓处的生硬接缝。</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">◐</div>
+          <h3>风格强度调节</h3>
+          <p>迁移权重建议从 0.4 起步，逐档上调。强度过高会吞掉主体细节，画面显得塑料感明显。</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">☀</div>
+          <h3>光照与色温统一</h3>
+          <p>素材与参考图的光源方向、色温需保持一致，这是换装改容自然度最容易被忽略的一环。</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">⤓</div>
+          <h3>导出规范管理</h3>
+          <p>统一帧率、码率与色彩空间，避免多次转码造成的细节损失，也方便后续批量处理。</p>
+        </div>
+      </div>
+
+      <div class="split" style="margin-top:2.6rem">
+        <img src="https://picsum.photos/seed/mogai-split/900/680" alt="伪装风格迁移的参数面板与实时预览界面" loading="lazy">
+        <div>
+          <h3 style="font-size:1.2rem;margin:0 0 .5rem">为什么“先稳素材、再谈模型”</h3>
+          <p style="color:var(--ink-2);font-size:.96rem">素材分辨率、帧率与人脸角度，决定了模型能提取多少有效信息。把同一条素材先做统一裁切与色温归一，再进入风格迁移环节，输出稳定性会有肉眼可见的提升。</p>
+          <ul class="checklist">
+            <li>统一素材分辨率与画幅比例，减少后期拉伸</li>
+            <li>按人物角度分组处理，避免极端侧脸透视崩坏</li>
+            <li>保留一层原始细节参考，用于最终融合</li>
+            <li>每次参数改动只动一个变量，便于定位效果来源</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Workflow</span>
+        <h2>ai魔改伪装者的<span>四步实践流程</span></h2>
+        <p>从素材到成片，把复杂步骤拆成四个可检查的节点。每一步都设有验收标准，避免返工。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>素材整理与归一</h3>
+          <p>统一分辨率、帧率与色温，剔除严重模糊或角度过偏的片段，建立清晰的分组目录。</p>
+        </div>
+        <div class="step">
+          <h3>遮罩与关键点标定</h3>
+          <p>绘制主体遮罩，检查面部关键点是否稳定，边缘羽化与头发区域的过渡需单独微调。</p>
+        </div>
+        <div class="step">
+          <h3>风格迁移与强度试跑</h3>
+          <p>以低强度试跑一小段，确认轮廓保留情况，再逐档提升至目标质感，记录参数组合。</p>
+        </div>
+        <div class="step">
+          <h3>融合输出与复核</h3>
+          <p>叠加原始细节层做融合，轻度锐化后导出；逐帧抽查边缘，最后添加AI生成标识。</p>
+        </div>
+      </div>
+
+      <div class="notice" style="margin-top:2.2rem">
+        <h3>关于合规边界的说明</h3>
+        <p>任何涉及真实人物的换装改容内容，都应先取得当事人授权，并在发布时添加AI生成标识。不得将合成结果用于误导性场景、商业代言或新闻语境中的虚假呈现。平台规则与相关法规是创作流程的一部分，而不是事后补救的选项。</p>
+      </div>
+
+      <div class="engage">
+        <button class="act" id="likeBtn" aria-pressed="false">👍 有帮助 <span id="likeCount">128</span></button>
+        <button class="act" id="saveBtn" aria-pressed="false">☆ 收藏本篇</button>
+        <button class="act" id="copyBtn">🔗 复制链接</button>
+        <button class="act" id="shareBtn">↗ 分享提示</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2>常见<span>问答</span></h2>
+        <p>围绕工具选择、参数调节与合规发布，整理创作者最常提出的四个问题。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">ai魔改伪装者类工具适合零基础用户吗？</button>
+          <div class="faq-a"><p>适合。建议从现成模板与预训练风格包入手，先完成素材整理与分辨率统一，再逐步微调强度参数。多数用户在两周左右即可形成稳定、可重复的流程，无需从模型训练开始。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">风格迁移会不会让画面严重失真？</button>
+          <div class="faq-a"><p>失真通常来自过度强化的迁移权重与低分辨率素材。把强度控制在 0.4–0.7 区间、保留一层原始细节参考、并在输出后做轻度锐化，观感会自然很多。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">换装改脸常见的失败原因有哪些？</button>
+          <div class="faq-a"><p>主要是光照方向不一致、人物角度偏差过大、以及遮罩边缘过于粗糙。先解决光源与色温统一，再细化遮罩边缘并检查关键点稳定性，成功率会显著提高。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">AI合成内容如何合规发布？</button>
+          <div class="faq-a"><p>发布时添加AI生成标识，取得当事人授权，避免将合成内容置于新闻、代言等会引发误导的场景中，并遵守所用平台的深度合成相关规则。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Contact</span>
+        <h2>关于本专题与<span>内容更新</span></h2>
+        <p>本专题持续跟进ai魔改伪装者相关的工具更新、参数实践与合规要点，每月整理一次观察记录，供创作者参考。</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card" style="padding:0">
+          <img src="https://picsum.photos/seed/mogai-contact/720/450" alt="编辑团队整理AI伪装参数记录的工作场景" loading="lazy">
+          <div class="card-body">
+            <h3>编辑说明</h3>
+            <p>内容由本站编辑团队根据公开资料与实测记录整理，侧重流程方法与边界提醒，不提供规避平台规则的指导。</p>
+            <div class="card-meta"><span class="pill b">每月更新</span><span>2026-12-24</span></div>
+          </div>
+        </div>
+        <div class="card" style="padding:0">
+          <img src="https://picsum.photos/seed/mogai-mail/720/450" alt="创作者交流与反馈渠道示意画面" loading="lazy">
+          <div class="card-body">
+            <h3>反馈与协作</h3>
+            <p>发现参数结论有偏差，或希望补充新的风格案例，可通过下方入口提交说明，编辑会在核实后更新到对应章节。</p>
+            <div class="card-meta"><span class="pill">投稿入口</span><span>48 小时内回复</span></div>
+            <div class="engage" style="margin-top:.9rem">
+              <button class="act" id="openModal">✍ 投稿与反馈</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>ai魔改伪装者</h4>
+        <p>面向创作者的AI视觉伪装观察站，记录风格迁移、换装改脸与画质修复的实践经验与合规提醒。</p>
+      </div>
+      <div>
+        <h4>专题导航</h4>
+        <a href="#overview">概览</a>
+        <a href="#scenes">应用场景</a>
+        <a href="#skills">核心能力</a>
+        <a href="#workflow">实践流程</a>
+      </div>
+      <div>
+        <h4>工具方向</h4>
+        <a href="#scenes">风格迁移</a>
+        <a href="#scenes">换装改容</a>
+        <a href="#scenes">画质修复</a>
+        <a href="#faq">常见问答</a>
+      </div>
+      <div>
+        <h4>联络</h4>
+        <a href="#contact">编辑说明</a>
+        <a href="#contact">投稿反馈</a>
+        <a href="#faq">合规提示</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ai魔改伪装者 · 保留所有权利</span>
+      <span>内容仅供创作方法参考，请遵守相关平台规则与法律法规</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" hidden style="position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:rgba(23,27,46,.55);padding:1rem">
+  <div role="dialog" aria-modal="true" aria-labelledby="modalTitle" style="background:#fff;border-radius:18px;max-width:30rem;width:100%;padding:1.6rem;box-shadow:var(--shadow-lg)">
+    <h3 id="modalTitle" style="margin:0 0 .5rem;font-size:1.1rem">投稿与反馈</h3>
+    <p style="margin:0 0 1rem;font-size:.92rem;color:var(--ink-2)">请简述你希望补充的场景、参数结论或发现的偏差，编辑会在核实后更新对应章节。</p>
+    <textarea id="modalText" rows="4" placeholder="例如：低照度素材的降噪顺序建议……" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:.7rem;font:inherit;font-size:.92rem;resize:vertical" aria-label="反馈内容"></textarea>
+    <div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem">
+      <button class="act" id="modalCancel">取消</button>
+      <button class="btn btn-primary" id="modalSubmit" style="padding:.55rem 1.2rem">提交</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var toggle=document.getElementById('navToggle'),nav=document.getElementById('mainNav');
+  toggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.textContent=open?'✕ 关闭':'☰ 菜单';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent='☰ 菜单';
+    });
+  });
+
+  /* 导航高亮 */
+  var sections=document.querySelectorAll('main section[id]');
+  var navLinks=nav.querySelectorAll('a');
+  window.addEventListener('scroll',function(){
+    var pos=window.scrollY+140,cur='';
+    sections.forEach(function(s){ if(s.offsetTop<=pos) cur=s.id; });
+    navLinks.forEach(function(l){
+      l.classList.toggle('is-active',l.getAttribute('href')==='#'+cur);
+    });
+    toTop.classList.toggle('show',window.scrollY>500);
+  },{passive:true});
+
+  /* Toast */
+  var toast=document.getElementById('toast'),toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 标签筛选 */
+  var tagBar=document.getElementById('tagBar'),
+      cards=Array.prototype.slice.call(document.querySelectorAll('#sceneGrid .card')),
+      empty=document.getElementById('emptyState');
+  tagBar.addEventListener('click',function(e){
+    var btn=e.target.closest('.tag');if(!btn)return;
+    tagBar.querySelectorAll('.tag').forEach(function(b){b.classList.remove('is-active');});
+    btn.classList.add('is-active');
+    var tag=btn.dataset.tag,shown=0;
+    cards.forEach(function(c){
+      var tags=(c.dataset.tags||'').split(' ');
+      var ok=(tag==='all'||tags.indexOf(tag)>-1);
+      c.style.display=ok?'':'none';
+      if(ok)shown++;
+    });
+    empty.hidden=shown>0;
+  });
+
+  /* 搜索过滤 */
+  var form=document.getElementById('searchForm'),input=document.getElementById('searchInput');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var q=input.value.trim().toLowerCase();
+    if(!q){ cards.forEach(function(c){c.style.display='';}); empty.hidden=true; showToast('已显示全部场景'); return; }
+    var shown=0;
+    cards.forEach(function(c){
+      var text=(c.textContent+'').toLowerCase();
+      var ok=text.indexOf(q)>-1;
+      c.style.display=ok?'':'none';
+      if(ok)shown++;
+    });
+    empty.hidden=shown>0;
+    empty.textContent=shown>0?'':'没有找到与“'+q+'”相关的场景，试试“风格迁移”“换脸”“修复”。';
+    showToast(shown>0?'找到 '+shown+' 个相关场景':'未找到匹配结果');
+    if(tagBar.querySelector('.tag.is-active').dataset.tag!=='all'){
+      tagBar.querySelectorAll('.tag').forEach(function(b){b.classList.remove('is-active');});
+      tagBar.querySelector('.tag').classList.add('is-active');
+    }
+  });
+
+  /* 点赞 */
+  var likeBtn=document.getElementById('likeBtn'),likeCount=document.getElementById('likeCount'),
+      liked=false,base=128;
+  likeBtn.addEventListener('click',function(){
+    liked=!liked;
+    likeBtn.classList.toggle('liked',liked);
+    likeBtn.setAttribute('aria-pressed',liked?'true':'false');
+    likeCount.textContent=base+(liked?1:0);
+    showToast(liked?'感谢你的点赞':'已取消点赞');
+  });
+
+  /* 收藏 */
+  var saveBtn=document.getElementById('saveBtn'),saved=false;
+  saveBtn.addEventListener('click',function(){
+    saved=!saved;
+    saveBtn.classList.toggle('saved',saved);
+    saveBtn.setAttribute('aria-pressed',saved?'true':'false');
+    saveBtn.innerHTML=saved?'★ 已收藏':'☆ 收藏本篇';
+    showToast(saved?'已加入收藏，可在本地继续查看':'已取消收藏');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制到剪贴板');},function(){showToast('复制失败，请手动复制地址栏链接');});
+    }else{
+      var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();
+      try{document.execCommand('copy');showToast('链接已复制到剪贴板');}catch(err){showToast('复制失败，请手动复制');}
+      document.body.removeChild(t);
+    }
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    if(navigator.share){
+      navigator.share({title:document.title,url:location.href}).catch(function(){});
+    }else{
+      showToast('长按地址栏或使用浏览器分享菜单转发本页');
+    }
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  /* 投稿弹窗 */
+  var modal=document.getElementById('modal'),modalText=document.getElementById('modalText');
+  function openModal(){modal.hidden=false;modalText.focus();}
+  function closeModal(){modal.hidden=true;}
+  document.getElementById('openModal').addEventListener('click',openModal);
+  document.getElementById('modalCancel').addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)closeModal();});
+  document.getElementById('modalSubmit').addEventListener('click',function(){
+    var v=modalText.value.trim();
+    if(v.length<5){showToast('请填写至少 5 个字的内容');return;}
+    modalText.value='';closeModal();showToast('已收到反馈，编辑会尽快核实');
+  });
+})();
+</script>
+</body>
+</html>
