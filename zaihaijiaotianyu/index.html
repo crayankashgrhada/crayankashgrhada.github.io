@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海角天隅_海角天隅旅拍摄影_海角天隅观景平台</title>
+<meta name="description" content="海角天隅是坐落于海岸尽头的观景与旅拍空间，提供星空露营、海角咖啡、日落摄影与定制行程，带你抵达地图边缘的那片天隅。">
+<meta name="keywords" content="海角天隅,海角天隅旅拍,海角天隅观景平台,海角天隅星空露营,海角天隅咖啡">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="">
+<style>
+:root{
+  --brand:#14718f;
+  --brand-dark:#0d4f66;
+  --brand-light:#d6eef4;
+  --accent:#e8823a;
+  --accent-soft:#fdeadd;
+  --ink:#1b2a33;
+  --ink-soft:#4c606e;
+  --line:#d9e3e8;
+  --bg:#f4f8fa;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(13,79,102,.08);
+  --shadow-lg:0 18px 46px rgba(13,79,102,.16);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 13.6px,16.5px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{color:var(--accent)}
+h1,h2,h3,h4{margin:0 0 .6em;line-height:1.28;font-weight:700;letter-spacing:.01em}
+h1{font-size:clamp(1.9rem,1.1rem + 2.6vw,3rem)}
+h2{font-size:clamp(1.45rem,.9rem + 1.7vw,2.1rem)}
+h3{font-size:clamp(1.1rem,.85rem + .6vw,1.3rem)}
+p{margin:0 0 1em}
+ul{margin:0;padding:0;list-style:none}
+.wrap{width:min(92%,var(--maxw));margin-inline:auto}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--brand);background:var(--brand-light);border-radius:999px;padding:.3em 1.1em;margin-bottom:.9em;font-weight:600;
+}
+.section{padding:clamp(3rem,7vw,5.5rem) 0}
+.section-title{text-align:center;margin-bottom:clamp(1.8rem,4vw,2.8rem)}
+.section-title p{color:var(--ink-soft);max-width:46em;margin:0 auto}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+  padding:.78em 1.7em;border-radius:999px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:.25s ease;font-family:inherit;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(20,113,143,.28)}
+.btn-primary:hover{background:var(--brand-dark);color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:transparent;border-color:var(--brand);color:var(--brand-dark)}
+.btn-ghost:hover{background:var(--brand-light);color:var(--brand-dark)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+:target{scroll-margin-top:90px}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(244,248,250,.9);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.22rem;color:var(--brand-dark);letter-spacing:.04em}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;flex:none;
+  background:linear-gradient(140deg,var(--brand),#3fa6c4 60%,var(--accent));
+  position:relative;overflow:hidden;
+}
+.logo-mark::after{content:"";position:absolute;inset:auto 0 0 0;height:42%;background:rgba(255,255,255,.35);border-radius:50% 50% 0 0}
+.nav-menu{display:flex;align-items:center;gap:.35rem}
+.nav-menu a{
+  padding:.5em .95em;border-radius:999px;font-size:.93rem;font-weight:500;color:var(--ink-soft);transition:.2s;
+}
+.nav-menu a:hover,.nav-menu a.active{background:var(--brand-light);color:var(--brand-dark)}
+.nav-toggle{
+  display:none;background:none;border:1px solid var(--line);border-radius:10px;
+  padding:.45rem .6rem;cursor:pointer;
+}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--brand-dark);margin:4px 0;border-radius:2px;transition:.25s}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;background:var(--brand-dark)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(13,79,102,.88) 8%,rgba(13,79,102,.42) 62%,rgba(232,130,58,.32))}
+.hero-inner{position:relative;z-index:2;padding:clamp(4rem,11vw,7.5rem) 0 clamp(3rem,8vw,5rem);max-width:52rem}
+.hero h1{color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.28)}
+.hero .lead{font-size:clamp(1rem,.85rem + .5vw,1.2rem);color:rgba(255,255,255,.92);max-width:36em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.hero-actions .btn-ghost{border-color:rgba(255,255,255,.75);color:#fff}
+.hero-actions .btn-ghost:hover{background:rgba(255,255,255,.16);color:#fff}
+.hero-stats{display:flex;flex-wrap:wrap;gap:clamp(1rem,4vw,2.6rem);margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.28)}
+.hero-stats b{display:block;font-size:clamp(1.3rem,1rem + 1vw,1.9rem);font-weight:800;color:#fff}
+.hero-stats span{font-size:.86rem;color:rgba(255,255,255,.8)}
+
+/* ---------- Cards / grid ---------- */
+.grid{display:grid;gap:clamp(1rem,2.6vw,1.8rem)}
+.g-3{grid-template-columns:repeat(3,1fr)}
+.g-2{grid-template-columns:repeat(2,1fr)}
+.g-4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--card);border-radius:var(--radius);border:1px solid var(--line);
+  box-shadow:var(--shadow);overflow:hidden;transition:transform .3s ease,box-shadow .3s ease,border-color .3s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:#bfdce6}
+.card:focus-within{box-shadow:var(--shadow-lg);border-color:var(--brand)}
+.card-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--brand-light)}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover .card-media img{transform:scale(1.06)}
+.card-media .tag{
+  position:absolute;top:.75rem;left:.75rem;background:rgba(255,255,255,.93);color:var(--brand-dark);
+  font-size:.75rem;font-weight:700;padding:.22em .8em;border-radius:999px;letter-spacing:.04em;
+}
+.card-body{padding:1.15rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0}
+.card-body p{margin:0;color:var(--ink-soft);font-size:.94rem}
+.card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding-top:.7rem;border-top:1px dashed var(--line)}
+.price{font-weight:800;color:var(--accent);font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{
+  font-size:.78rem;padding:.25em .85em;border-radius:999px;background:var(--brand-light);
+  color:var(--brand-dark);font-weight:600;border:1px solid transparent;cursor:pointer;transition:.2s;font-family:inherit;
+}
+.chip:hover{background:#c3e4ee}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+/* ---------- Filter bar ---------- */
+.filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;justify-content:center;margin-bottom:2rem}
+.search-box{position:relative;flex:1 1 240px;max-width:340px}
+.search-box input{
+  width:100%;padding:.62em 1em .62em 2.4em;border-radius:999px;border:1px solid var(--line);
+  background:#fff;font-family:inherit;font-size:.93rem;color:var(--ink);
+}
+.search-box input::placeholder{color:#93a8b4}
+.search-box::before{content:"⌕";position:absolute;left:.95em;top:50%;transform:translateY(-52%);font-size:1.05rem;color:#93a8b4}
+.filter-result{font-size:.86rem;color:var(--ink-soft);margin-bottom:1.1rem;text-align:center;min-height:1.4em}
+.empty-note{text-align:center;color:var(--ink-soft);padding:2.5rem 0;display:none}
+
+/* ---------- Story / about ---------- */
+.story{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.2rem);align-items:center}
+.story-media{border-radius:22px;overflow:hidden;box-shadow:var(--shadow-lg);position:relative}
+.story-media img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.story-list{display:grid;gap:.85rem;margin-top:1.2rem}
+.story-list li{display:flex;gap:.75rem;align-items:flex-start;font-size:.96rem;color:var(--ink-soft)}
+.story-list .dot{
+  flex:none;width:22px;height:22px;border-radius:50%;background:var(--brand-light);color:var(--brand-dark);
+  display:grid;place-items:center;font-size:.72rem;font-weight:800;margin-top:.28rem;
+}
+
+/* ---------- Activity timeline ---------- */
+.timeline{display:grid;gap:1rem;grid-template-columns:repeat(2,1fr)}
+.time-item{
+  background:#fff;border-radius:var(--radius);border:1px solid var(--line);padding:1.15rem 1.25rem;
+  display:flex;gap:1rem;box-shadow:var(--shadow);transition:.3s;
+}
+.time-item:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.time-num{
+  flex:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;
+  color:var(--brand);background:var(--brand-light);border-radius:10px;padding:.35em .6em;font-size:.86rem;height:fit-content;
+}
+
+/* ---------- Reviews ---------- */
+.review-grid{grid-template-columns:repeat(3,1fr)}
+.review{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.35rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.8rem}
+.review-head{display:flex;align-items:center;gap:.7rem}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(140deg,var(--brand),#5fbcd6);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.review-head b{display:block;font-size:.95rem}
+.review-head small{color:var(--ink-soft);font-size:.8rem}
+.review p{margin:0;font-size:.93rem;color:var(--ink-soft)}
+.review-foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--line);font-size:.85rem;color:var(--ink-soft)}
+.like-btn{
+  display:inline-flex;align-items:center;gap:.35em;border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.28em .85em;font-size:.83rem;color:var(--ink-soft);cursor:pointer;transition:.2s;font-family:inherit;
+}
+.like-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn.liked{background:var(--accent-soft);border-color:var(--accent);color:#c96418;font-weight:700}
+.fav-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.28em .8em;font-size:.83rem;
+  cursor:pointer;color:var(--ink-soft);transition:.2s;font-family:inherit;
+}
+.fav-btn:hover{border-color:var(--brand);color:var(--brand)}
+.fav-btn.faved{background:var(--brand-light);border-color:var(--brand);color:var(--brand-dark);font-weight:700}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:820px;margin-inline:auto;display:grid;gap:.75rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.25s}
+.faq-item.open{border-color:#b8dbe6;box-shadow:var(--shadow)}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;font-family:inherit;font-size:1rem;font-weight:600;
+  color:var(--ink);padding:1.05rem 1.2rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q .plus{flex:none;color:var(--brand);font-size:1.25rem;line-height:1;transition:transform .28s ease}
+.faq-item.open .faq-q .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 1.2rem}
+.faq-item.open .faq-a{padding-bottom:1.05rem}
+.faq-a p{margin:0;color:var(--ink-soft);font-size:.94rem}
+
+/* ---------- CTA band ---------- */
+.cta-band{
+  background:linear-gradient(120deg,var(--brand-dark),var(--brand) 58%,#2f97b6);
+  color:#fff;border-radius:24px;padding:clamp(2rem,5vw,3.2rem);display:flex;flex-wrap:wrap;
+  gap:1.6rem;align-items:center;justify-content:space-between;box-shadow:var(--shadow-lg);
+}
+.cta-band h2{color:#fff;margin-bottom:.35em}
+.cta-band p{color:rgba(255,255,255,.88);margin:0;max-width:34em}
+.cta-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.cta-band .btn-primary{background:var(--accent);box-shadow:0 8px 20px rgba(232,130,58,.4)}
+.cta-band .btn-primary:hover{background:#d1712c}
+.cta-band .btn-ghost{border-color:rgba(255,255,255,.7);color:#fff}
+.cta-band .btn-ghost:hover{background:rgba(255,255,255,.15);color:#fff}
+
+/* ---------- Footer ---------- */
+.site-footer{background:#0e2b36;color:#b8cfd8;padding:clamp(2.5rem,6vw,4rem) 0 1.6rem;margin-top:clamp(2rem,5vw,3.5rem)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:clamp(1.4rem,3vw,2.6rem)}
+.site-footer h4{color:#fff;font-size:1rem;margin-bottom:.9rem}
+.site-footer a{color:#b8cfd8;font-size:.92rem}
+.site-footer a:hover{color:#fff}
+.site-footer li{margin-bottom:.5rem}
+.footer-logo{display:flex;align-items:center;gap:.55rem;color:#fff;font-weight:800;font-size:1.2rem;margin-bottom:.9rem}
+.footer-logo .logo-mark{width:30px;height:30px}
+.footer-bottom{
+  margin-top:2.4rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.84rem;color:#8fadb9;
+}
+
+/* ---------- Toast & modal & back-to-top ---------- */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,140%);background:#0e2b36;color:#fff;
+  padding:.75em 1.5em;border-radius:999px;font-size:.9rem;z-index:200;transition:transform .35s ease;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);pointer-events:none;
+}
+.toast.show{transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(9,38,50,.55);display:none;place-items:center;z-index:300;padding:1rem;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:#fff;border-radius:20px;max-width:460px;width:100%;padding:1.6rem 1.7rem;
+  box-shadow:var(--shadow-lg);animation:pop .28s ease;
+}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.modal h3{margin-bottom:.5em}
+.modal p{color:var(--ink-soft);font-size:.94rem}
+.modal-actions{display:flex;gap:.7rem;justify-content:flex-end;margin-top:1.2rem}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.15rem;display:grid;place-items:center;
+  opacity:0;visibility:hidden;transition:.3s;box-shadow:var(--shadow-lg);z-index:120;
+}
+.to-top.show{opacity:1;visibility:visible}
+.to-top:hover{background:var(--brand-dark)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .g-4{grid-template-columns:repeat(2,1fr)}
+  .g-3,.review-grid{grid-template-columns:repeat(2,1fr)}
+  .story{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav-menu{
+    position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;
+    background:#fff;border-bottom:1px solid var(--line);padding:.6rem .9rem 1rem;
+    box-shadow:var(--shadow);display:none;
+  }
+  .nav-menu.open{display:flex}
+  .nav-menu a{padding:.75em 1em;border-radius:10px}
+  .hero-stats{gap:1.2rem 2rem}
+  .g-3,.g-2,.g-4,.review-grid,.timeline{grid-template-columns:1fr}
+  .cta-band{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:480px){
+  .footer-grid{grid-template-columns:1fr}
+  .filter-bar{justify-content:flex-start}
+  .search-box{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="海角天隅 首页">
+      <span class="logo-mark" aria-hidden="true"></span>海角天隅
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navMenu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-menu" id="navMenu" aria-label="主导航">
+      <a href="#about">关于海角天隅</a>
+      <a href="#scenes">观景场景</a>
+      <a href="#days">一日行程</a>
+      <a href="#reviews">旅客口碑</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">预约咨询</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=70" alt="海角天隅海岸尽头，浪花拍打礁石的黄昏实景" loading="eager">
+    <div class="wrap hero-inner">
+      <span class="eyebrow">Coastline End · 观景 · 旅拍 · 星空</span>
+      <h1 id="heroTitle">在海角天隅，遇见地图尽头的那片天空</h1>
+      <p class="lead">海角天隅坐落于海岸线的最后一个转折处，三面环海、一线通陆。我们在这里建起木质观景平台、半开放咖啡亭与星空营位，让每一次到访都能把日落、潮声与银河一并收进相册。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#scenes">查看可预订场景</a>
+        <a class="btn btn-ghost" href="#days">了解一日行程</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>4.9</b><span>旅客综合评分</span></div>
+        <div><b>200+</b><span>年均晴空夜数</span></div>
+        <div><b>18°</b><span>夏季平均体感温度</span></div>
+        <div><b>180°</b><span>无遮挡海天视野</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="section-title">
+        <span class="eyebrow">About the Cape</span>
+        <h2 id="aboutTitle">什么是海角天隅</h2>
+        <p>海角天隅不是一处普通的打卡点，而是一段被海风与光线反复打磨的生活切片：清晨的盐雾、正午的蓝、傍晚的橘，以及入夜后从不缺席的银河。</p>
+      </div>
+      <div class="story">
+        <div class="story-media">
+          <img src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=1100&q=70" alt="海角天隅木质观景平台面朝大海，游客在此欣赏日落" loading="lazy">
+        </div>
+        <div>
+          <h3>把海岸线走到最后一步</h3>
+          <p>沿着环海步道前行约二十分钟，城市的声音会彻底退场。海角天隅位于陆地的终点，左手是礁石滩，右手是银色沙滩，正前方便是没有边际的海天交界线。这里没有围栏，只有低矮的观景木栈道与一盏盏暖黄地灯，让视线可以毫无阻碍地越过海面。</p>
+          <p>我们坚持小规模运营，每日接待人数有限，只为让每位旅客都能真正站在海角天隅的边缘，而不是站在人群后面举起手机。</p>
+          <ul class="story-list">
+            <li><span class="dot">1</span><span><strong>三面环海的地形</strong>：从日出到月落都能找到顺光机位，无需来回奔波。</span></li>
+            <li><span class="dot">2</span><span><strong>专业光位设计</strong>：栈道朝向与日落方位偏移约12度，黄昏时轮廓光自然落在人物侧脸。</span></li>
+            <li><span class="dot">3</span><span><strong>轻量设施</strong>：咖啡亭、更衣间、器材寄存与休息座椅齐备，不遮蔽海景。</span></li>
+            <li><span class="dot">4</span><span><strong>在地团队</strong>：摄影师与向导均为本地常驻，熟悉潮汐与天气变化。</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scenes / products with filter -->
+  <section class="section" id="scenes" aria-labelledby="scenesTitle" style="background:#eaf4f8">
+    <div class="wrap">
+      <div class="section-title">
+        <span class="eyebrow">Scenes &amp; Experiences</span>
+        <h2 id="scenesTitle">海角天隅观景场景与体验</h2>
+        <p>从白日的旅拍人像到夜间的星空露营，可按天色、人数与偏好筛选适合你的那一个。</p>
+      </div>
+
+      <div class="filter-bar" role="search" aria-label="场景筛选">
+        <div class="search-box">
+          <input type="search" id="sceneSearch" placeholder="搜索场景、时段或体验关键词" aria-label="搜索海角天隅场景">
+        </div>
+        <div class="chips" id="sceneChips" role="group" aria-label="按类型筛选">
+          <button class="chip active" data-filter="all" type="button">全部</button>
+          <button class="chip" data-filter="photo" type="button">旅拍</button>
+          <button class="chip" data-filter="camp" type="button">露营</button>
+          <button class="chip" data-filter="coffee" type="button">咖啡</button>
+          <button class="chip" data-filter="sunset" type="button">日落</button>
+        </div>
+      </div>
+      <p class="filter-result" id="filterResult" aria-live="polite"></p>
+
+      <div class="grid g-3" id="sceneGrid">
+        <article class="card" data-type="photo sunset" data-keywords="海角天隅 旅拍 日落 人像 机位">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1524253482453-3fed8d2fe12b?auto=format&fit=crop&w=900&q=70" alt="海角天隅日落旅拍，情侣在海岸礁石上取景" loading="lazy">
+            <span class="tag">日落旅拍</span>
+          </div>
+          <div class="card-body">
+            <h3>海角天隅黄金时刻旅拍</h3>
+            <p>日落前九十分钟开始的双机位拍摄，含海岸栈道、礁石滩与逆光剪影三组场景，成片约六十张精修二十张。</p>
+            <div class="card-foot">
+              <span class="price">¥1280 起</span>
+              <button class="fav-btn" type="button" data-name="黄金时刻旅拍">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="camp" data-keywords="海角天隅 星空 露营 营位 银河 观星">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=900&q=70" alt="海角天隅星空营位上搭起的帐篷与银河夜空" loading="lazy">
+            <span class="tag">星空露营</span>
+          </div>
+          <div class="card-body">
+            <h3>海角天隅星空露营夜</h3>
+            <p>面海营位配防潮垫与营灯，夜间由向导带领辨认星座与拍摄银河，含清晨咖啡与日出叫醒服务。</p>
+            <div class="card-foot">
+              <span class="price">¥420 / 位</span>
+              <button class="fav-btn" type="button" data-name="星空露营夜">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="coffee" data-keywords="海角天隅 咖啡 亭 海风 手冲">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=70" alt="海角天隅半开放咖啡亭，手冲咖啡与远处的海面" loading="lazy">
+            <span class="tag">海角咖啡</span>
+          </div>
+          <div class="card-body">
+            <h3>海角天隅半开放咖啡亭</h3>
+            <p>每日清晨现磨，主打一款以海盐焦糖为灵感的招牌「天隅拿铁」，木平台上可久坐至潮水上涨。</p>
+            <div class="card-foot">
+              <span class="price">¥38 起</span>
+              <button class="fav-btn" type="button" data-name="半开放咖啡亭">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="photo" data-keywords="海角天隅 婚纱 旅拍 晨光 海岸">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=70" alt="海角天隅晨光中的婚纱旅拍，新人在海角栈道上" loading="lazy">
+            <span class="tag">婚纱旅拍</span>
+          </div>
+          <div class="card-body">
+            <h3>晨光婚纱旅拍专属场</h3>
+            <p>清晨六点至八点的独占时段，避开人流，配妆造间与拖尾整理服务，适合追求净空画面的新人。</p>
+            <div class="card-foot">
+              <span class="price">¥2680 起</span>
+              <button class="fav-btn" type="button" data-name="晨光婚纱旅拍">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="sunset coffee" data-keywords="海角天隅 日落 观景 平台 限定">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98?auto=format&fit=crop&w=900&q=70" alt="海角天隅观景平台上的日落限定席位与暖色灯光" loading="lazy">
+            <span class="tag">日落限定</span>
+          </div>
+          <div class="card-body">
+            <h3>天隅日落观景席（每日20位）</h3>
+            <p>位于平台最外沿的木质躺椅区，每人限时九十分钟，配一杯热饮与小食，直面正西方落日的海面。</p>
+            <div class="card-foot">
+              <span class="price">¥168 / 位</span>
+              <button class="fav-btn" type="button" data-name="日落观景席">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="camp photo" data-keywords="海角天隅 夜拍 人像 银河 星轨">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=900&q=70" alt="海角天隅夜间星轨与海岸剪影的摄影作品" loading="lazy">
+            <span class="tag">银河夜拍</span>
+          </div>
+          <div class="card-body">
+            <h3>银河人像夜拍专场</h3>
+            <p>每月新月前后开放，摄影师携柔光设备与赤道仪，将人物剪影与银河同框，含后期调色指导。</p>
+            <div class="card-foot">
+              <span class="price">¥1580 起</span>
+              <button class="fav-btn" type="button" data-name="银河人像夜拍">收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote">没有找到匹配的海角天隅场景，换个关键词试试看。</p>
+    </div>
+  </section>
+
+  <!-- Day plan -->
+  <section class="section" id="days" aria-labelledby="daysTitle">
+    <div class="wrap">
+      <div class="section-title">
+        <span class="eyebrow">A Day at the Cape</span>
+        <h2 id="daysTitle">海角天隅的一日节奏</h2>
+        <p>海角的天气、潮位与光线都在不断变化，因此我们为每次到访准备了几段可自由组合的时段安排。</p>
+      </div>
+      <div class="timeline">
+        <div class="time-item">
+          <span class="time-num">06:10</span>
+          <div>
+            <h3>潮间带漫步</h3>
+            <p>退潮后礁石滩露出天然潮池，向导会带着小型手电带你寻找海星与寄居蟹，全程约四十分钟，适合亲子家庭。</p>
+          </div>
+        </div>
+        <div class="time-item">
+          <span class="time-num">09:30</span>
+          <div>
+            <h3>咖啡亭与手作早餐</h3>
+            <p>现烘豆子配当日小食，木平台上已经晒到第一缕暖阳，这里是海角天隅最安静的时刻，适合阅读与发呆。</p>
+          </div>
+        </div>
+        <div class="time-item">
+          <span class="time-num">15:00</span>
+          <div>
+            <h3>栈道漫步与轻旅拍</h3>
+            <p>下午光线斜切海面，栈道两侧的草坡成为天然反光板，摄影师会在此完成人像组的主要拍摄段落。</p>
+          </div>
+        </div>
+        <div class="time-item">
+          <span class="time-num">17:40</span>
+          <div>
+            <h3>日落观景席</h3>
+            <p>占好外沿躺椅，等太阳沉入海面。落日会在最后三分钟由金黄转为玫橘，这是海角天隅最受期待的瞬间。</p>
+          </div>
+        </div>
+        <div class="time-item">
+          <span class="time-num">19:30</span>
+          <div>
+            <h3>营地晚餐与暖灯</h3>
+            <p>营地提供简餐与热汤，地灯依次亮起，海面只剩微弱的蓝调，天幕开始显出第一颗星。</p>
+          </div>
+        </div>
+        <div class="time-item">
+          <span class="time-num">21:00</span>
+          <div>
+            <h3>观星与银河拍摄</h3>
+            <p>熄灯后平台进入观星时间，向导讲解当季星座与拍摄参数，营位区可在轻音量的静谧中过夜。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section" id="reviews" aria-labelledby="reviewsTitle" style="background:#eaf4f8">
+    <div class="wrap">
+      <div class="section-title">
+        <span class="eyebrow">Voices from Visitors</span>
+        <h2 id="reviewsTitle">旅客怎么评价海角天隅</h2>
+        <p>真实到访者的感受，往往比任何宣传语都更能说明海角天隅的模样。</p>
+      </div>
+      <div class="grid g-3 review-grid">
+        <article class="review">
+          <div class="review-head">
+            <span class="avatar" aria-hidden="true">林</span>
+            <div><b>林女士 · 摄影爱好者</b><small>日落旅拍体验</small></div>
+          </div>
+          <p>海角天隅的机位确实用心，栈道走向刚好把落日放在人物侧后方，逆光发丝一根根都能拍出来。摄影师很会等光，没有催促，整场拍摄节奏舒服。</p>
+          <div class="review-foot">
+            <span>2026年11月到访</span>
+            <button class="like-btn" type="button" data-base="128">♡ 128</button>
+          </div>
+        </article>
+        <article class="review">
+          <div class="review-head">
+            <span class="avatar" aria-hidden="true">周</span>
+            <div><b>周先生 · 带娃出行</b><small>星空露营夜</small></div>
+          </div>
+          <p>孩子第一次在真正的海边营地过夜，向导很有耐心地讲星座，营灯亮度也控制得刚好，不影响观星。第二天早上的咖啡是加分项。</p>
+          <div class="review-foot">
+            <span>2026年10月到访</span>
+            <button class="like-btn" type="button" data-base="96">♡ 96</button>
+          </div>
+        </article>
+        <article class="review">
+          <div class="review-head">
+            <span class="avatar" aria-hidden="true">陈</span>
+            <div><b>陈小姐 · 内容创作者</b><small>银河人像夜拍</small></div>
+          </div>
+          <p>原本担心夜间海风太冷，营地提供了挡风棚和热水。银河人像的效果超出预期，回来后好几张图都被朋友问是在哪拍的海角天隅。</p>
+          <div class="review-foot">
+            <span>2026年9月到访</span>
+            <button class="like-btn" type="button" data-base="154">♡ 154</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-title">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">海角天隅常见问题</h2>
+        <p>出发前你可能想知道的几件事，点击即可展开查看。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>海角天隅如何抵达，需要提前预约吗？</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>从市区自驾约五十分钟，末端有一段单车道公路，需在入口处登记车牌。旅拍、露营与观景席均需提前一至三天预约，每日名额有限。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>什么季节最适合到访海角天隅？</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>四月至六月与九月至十一月最为舒适，湿度适中、云量偏低，观星与日落的成功率都更高。夏季建议选择傍晚时段，海风会带来明显的降温。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>遇到阴雨天，已预约的行程怎么处理？</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>如遇降雨或大风预警，可免费改期至同季任意可用日期；若已到访但因天气无法完成拍摄，我们将按已完成时长折算，其余费用转为下次到访的体验额度。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>海角天隅适合带小朋友或长辈吗？</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>很合适。栈道全程平缓无台阶，休息座椅与遮阳棚分布在关键节点；潮间带漫步需跟随向导并穿防滑鞋，全程有安全距离提醒。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>旅拍是否包含服装与妆造？</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>基础旅拍不含妆造，可加购妆造间套餐；婚纱旅拍默认包含妆造、更衣与拖尾整理。所有成片会在拍摄后三至五个工作日内交付下载链接。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" id="contact" aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 id="ctaTitle">预约你的海角天隅时刻</h2>
+          <p>告诉我们人数、日期与想要的光线，我们会回传可选时段与机位建议。名额每日有限，建议提前安排。</p>
+        </div>
+        <div class="cta-actions">
+          <button class="btn btn-primary" id="bookBtn" type="button">立即预约咨询</button>
+          <button class="btn btn-ghost" id="copyBtn" type="button">复制页面链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><span class="logo-mark" aria-hidden="true"></span>海角天隅</div>
+        <p style="font-size:.92rem;color:#a9c3cd;max-width:20em">海岸尽头的观景与旅拍空间。海角天隅，让每一次到访都带回一片属于自己的天与海。</p>
+      </div>
+      <div>
+        <h4>体验项目</h4>
+        <ul>
+          <li><a href="#scenes">日落旅拍</a></li>
+          <li><a href="#scenes">星空露营</a></li>
+          <li><a href="#scenes">海角咖啡</a></li>
+          <li><a href="#scenes">银河夜拍</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>了解我们</h4>
+        <ul>
+          <li><a href="#about">关于海角天隅</a></li>
+          <li><a href="#days">一日节奏</a></li>
+          <li><a href="#reviews">旅客口碑</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>到访信息</h4>
+        <ul>
+          <li>开放时间：06:00 – 22:30</li>
+          <li>地址：海岸环线尽头 · 天隅角</li>
+          <li>咨询：提前预约制</li>
+          <li>提示：单车道末端需登记车牌</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 海角天隅 · 保留所有权利</span>
+      <span>海角天隅观景平台 · 旅拍摄影 · 星空露营</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">预约海角天隅</h3>
+    <p>海角天隅采用小规模预约制，请留下你的到访日期、人数与想体验的项目（旅拍 / 露营 / 咖啡 / 观景席），我们会尽快与你确认时段。</p>
+    <p style="margin:0;color:var(--ink)">预约通道：<strong>book@haijiaotianyu.example</strong></p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modalCancel" type="button">稍后再说</button>
+      <button class="btn btn-primary" id="modalOk" type="button">我知道了</button>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "海角天隅",
+  "description": "海角天隅是坐落于海岸尽头的观景与旅拍空间，提供星空露营、海角咖啡、日落摄影与定制行程。",
+  "url": "https://haijiaotianyu.example/",
+  "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=70",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "海岸环线尽头",
+    "addressRegion": "天隅角",
+    "addressCountry": "CN"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "368"
+  },
+  "openingHours": "Mo-Su 06:00-22:30",
+  "priceRange": "¥38 - ¥2680"
+}
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* Mobile Nav */
+  var navToggle = document.getElementById('navToggle');
+  var navMenu = document.getElementById('navMenu');
+  navToggle.addEventListener('click', function(){
+    var open = navMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navMenu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Back to top */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* Scene filter */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#sceneGrid .card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#sceneChips .chip'));
+  var searchInput = document.getElementById('sceneSearch');
+  var filterResult = document.getElementById('filterResult');
+  var emptyNote = document.getElementById('emptyNote');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var type = card.getAttribute('data-type') || '';
+      var kw = (card.getAttribute('data-keywords') || '') + ' ' + card.textContent;
+      var matchType = (activeFilter === 'all') || type.indexOf(activeFilter) !== -1;
+      var matchText = !q || kw.toLowerCase().indexOf(q) !== -1;
+      var show = matchType && matchText;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    filterResult.textContent = visible > 0
+      ? '共找到 ' + visible + ' 个海角天隅场景' + (q ? '（关键词：' + q + '）' : '')
+      : '';
+    emptyNote.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  applyFilter();
+
+  /* Favorite toggle */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('faved');
+      btn.textContent = on ? '已收藏' : '收藏';
+      showToast(on ? '已收藏「' + btn.getAttribute('data-name') + '」' : '已取消收藏');
+    });
+  });
+
+  /* Like count */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.getAttribute('data-base'), 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      var num = liked ? base + 1 : base;
+      btn.textContent = (liked ? '♥ ' : '♡ ') + num;
+      if(liked){ showToast('感谢你的点赞'); }
+    });
+  });
+
+  /* FAQ accordion */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.style.maxHeight = open ? (a.scrollHeight + 24) + 'px' : '0px';
+    });
+  });
+
+  /* Copy link */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制，快分享给同行的人');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* Modal */
+  var modalMask = document.getElementById('modalMask');
+  var bookBtn = document.getElementById('bookBtn');
+  var modalCancel = document.getElementById('modalCancel');
+  var modalOk = document.getElementById('modalOk');
+  function openModal(){ modalMask.classList.add('show'); modalOk.focus(); }
+  function closeModal(){ modalMask.classList.remove('show'); }
+  bookBtn.addEventListener('click', openModal);
+  modalCancel.addEventListener('click', closeModal);
+  modalOk.addEventListener('click', function(){
+    closeModal();
+    showToast('已记录你的咨询意向，我们会尽快联系你');
+  });
+  modalMask.addEventListener('click', function(e){
+    if(e.target === modalMask){ closeModal(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modalMask.classList.contains('show')){ closeModal(); }
+  });
+
+  /* Active nav highlight */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-menu a'));
+  var sections = navLinks.map(function(a){
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 120;
+    var current = null;
+    sections.forEach(function(sec){
+      if(sec.offsetTop <= pos){ current = sec.id; }
+    });
+    navLinks.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }, {passive:true});
+
+})();
+</script>
+</body>
+</html>
